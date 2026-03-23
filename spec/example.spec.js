@@ -39,10 +39,7 @@ function runExample(exampleName, done) {
           },
         }),
       );
-      if (options.module && options.module.loaders) {
-        options.module.rules = options.module.loaders;
-        delete options.module.loaders;
-      }
+      
       options.mode = "production";
       options.optimization = { minimizer: [] };
     }
