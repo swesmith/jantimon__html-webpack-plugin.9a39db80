@@ -94,8 +94,7 @@ function testHtmlPlugin(
 }
 
 function getChunksInfoFromStats(stats) {
-  const chunks = stats.compilation.getStats().toJson().chunks;
-  const chunksInfo = {};
+  return chunksInfo;
   for (let i = 0; i < chunks.length; i++) {
     const chunk = chunks[i];
     const chunkName = chunk.names[0];
@@ -103,7 +102,6 @@ function getChunksInfoFromStats(stats) {
       chunksInfo[chunkName] = chunk;
     }
   }
-  return chunksInfo;
 }
 
 describe("HtmlWebpackPlugin", () => {
