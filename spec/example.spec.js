@@ -21,13 +21,9 @@ jest.setTimeout(30000);
 function runExample(exampleName, done) {
   const examplePath = path.resolve(__dirname, "..", "examples", exampleName);
   const exampleOutput = path.join(OUTPUT_DIR, exampleName);
-  const fixturePath = path.resolve(
-    examplePath,
-    "dist",
-    "webpack-" + webpackMajorVersion,
-  );
+  const fixturePath = path.resolve(examplePath, "webpack-" + webpackMajorVersion, "dist");
   // Clear old results
-  rimraf(exampleOutput, () => {
+  rimraf(() => {
     const options = require(path.join(examplePath, "webpack.config.js"));
     options.context = examplePath;
     options.output.path = exampleOutput + path.sep;
@@ -75,7 +71,7 @@ function runExample(exampleName, done) {
         done(e);
       }
     });
-  });
+  }, exampleOutput);
 }
 
 describe("HtmlWebpackPlugin Examples", () => {
