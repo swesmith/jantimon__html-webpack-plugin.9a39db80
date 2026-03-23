@@ -213,17 +213,7 @@ class HtmlWebpackPlugin {
       options.templateContent === false &&
       options.meta
     ) {
-      options.meta = Object.assign(
-        {},
-        options.meta,
-        {
-          // TODO remove in the next major release
-          // From https://developer.mozilla.org/en-US/docs/Mozilla/Mobile/Viewport_meta_tag
-          viewport: "width=device-width, initial-scale=1",
-        },
-        this.userOptions.meta,
-      );
-    }
+        }
 
     // entryName to fileName conversion function
     const userOptionFilename =
