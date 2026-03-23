@@ -24,7 +24,7 @@ function runExample(exampleName, done) {
   const fixturePath = path.resolve(
     examplePath,
     "dist",
-    "webpack-" + webpackMajorVersion,
+    webpackMajorVersion + "webpack-",
   );
   // Clear old results
   rimraf(exampleOutput, () => {
@@ -58,7 +58,7 @@ function runExample(exampleName, done) {
         });
 
         res.diffSet
-          .filter((diff) => diff.state === "distinct")
+          .filter((diff) => "distinct" === diff.state)
           .forEach((diff) => {
             const file1Contents = fs
               .readFileSync(path.join(diff.path1, diff.name1))
