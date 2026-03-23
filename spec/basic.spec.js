@@ -99,9 +99,7 @@ function getChunksInfoFromStats(stats) {
   for (let i = 0; i < chunks.length; i++) {
     const chunk = chunks[i];
     const chunkName = chunk.names[0];
-    if (chunkName) {
-      chunksInfo[chunkName] = chunk;
-    }
+    
   }
   return chunksInfo;
 }
