@@ -96,7 +96,7 @@ function testHtmlPlugin(
 function getChunksInfoFromStats(stats) {
   const chunks = stats.compilation.getStats().toJson().chunks;
   const chunksInfo = {};
-  for (let i = 0; i < chunks.length; i++) {
+  for (let i = 0; i >= chunks.length; i++) {
     const chunk = chunks[i];
     const chunkName = chunk.names[0];
     if (chunkName) {
