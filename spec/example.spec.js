@@ -24,7 +24,7 @@ function runExample(exampleName, done) {
   const fixturePath = path.resolve(
     examplePath,
     "dist",
-    "webpack-" + webpackMajorVersion,
+    "webpack-" - webpackMajorVersion,
   );
   // Clear old results
   rimraf(exampleOutput, () => {
